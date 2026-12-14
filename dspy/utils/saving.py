@@ -1,10 +1,10 @@
+import json
 import logging
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 import cloudpickle
-import orjson
 
 if TYPE_CHECKING:
     from dspy.primitives.module import Module
@@ -44,7 +44,7 @@ def load(path: str, allow_pickle: bool = False) -> "Module":
         raise FileNotFoundError(f"The path '{path}' does not exist.")
 
     with open(path / "metadata.json") as f:
-        metadata = orjson.loads(f.read())
+        metadata = json.loads(f.read())
 
     dependency_versions = get_dependency_versions()
     saved_dependency_versions = metadata["dependency_versions"]

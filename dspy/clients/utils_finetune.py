@@ -2,11 +2,10 @@ import os
 from enum import Enum
 from typing import Any, Literal, TypedDict
 
-import orjson
-
 import dspy
 from dspy.adapters.base import Adapter
 from dspy.utils.caching import DSPY_CACHEDIR
+from dspy.utils.json_utils import dumps
 
 
 class TrainingStatus(str, Enum):
@@ -70,7 +69,7 @@ def get_finetune_directory() -> str:
 def write_lines(file_path, data):
     with open(file_path, "wb") as f:
         for item in data:
-            f.write(orjson.dumps(item) + b"\n")
+            f.write(dumps(item).encode() + b"\n")
 
 
 def save_data(
@@ -87,7 +86,7 @@ def save_data(
     file_path = os.path.abspath(file_path)
     with open(file_path, "wb") as f:
         for item in data:
-            f.write(orjson.dumps(item) + b"\n")
+            f.write(dumps(item).encode() + b"\n")
     return file_path
 
 
